@@ -1,9 +1,20 @@
-function MeterHumid({ humid = 0 }: { humid: number }) {
+function MeterHumid({
+  currentHumid,
+  ghostHumid,
+}: {
+  currentHumid?: number;
+  ghostHumid?: number;
+}) {
   // Humidity is already in percentage (0-100)
-  const clampedHumid = Math.max(0, Math.min(100, humid));
+  const clampedCurrentHumid = currentHumid
+    ? Math.max(0, Math.min(100, currentHumid))
+    : undefined;
+  const clampedGhostHumid = ghostHumid
+    ? Math.max(0, Math.min(100, ghostHumid))
+    : undefined;
 
   return (
-    <div className="flex flex-col items-center bg-stone-700 p-2 pt-0">
+    <div className="flex flex-col items-center rounded-lg bg-stone-700 p-2 pt-0">
       {/* label */}
       <div className="text-center">
         <span className="text-xs font-bold">HUMIDITY </span>
@@ -13,15 +24,36 @@ function MeterHumid({ humid = 0 }: { humid: number }) {
       <div className="flex aspect-square h-full">
         <div
           className="grid w-full grow overflow-hidden rounded-2xl border-2
-            bg-white"
+            bg-white sm:rounded-3xl"
         >
-          <div
-            className="col-start-1 row-start-1 h-full w-full origin-bottom
-              bg-teal-500 transition-transform duration-500"
-            style={{
-              transform: `scaleY(${clampedHumid}%)`,
-            }}
-          ></div>
+          {clampedCurrentHumid !== undefined && (
+            <div
+              className={`relative
+              ${clampedCurrentHumid > (clampedGhostHumid ?? 0) ? "z-10" : "z-20"}
+              col-start-1 row-start-1 h-full w-full origin-bottom bg-teal-600
+              transition-transform duration-500`}
+              style={{
+                transform: `scaleY(${clampedCurrentHumid}%)`,
+              }}
+            ></div>
+          )}
+          {clampedGhostHumid !== undefined && (
+            <div
+              className="relative z-10 col-start-1 row-start-1 h-full w-full
+                origin-bottom bg-teal-400/80 transition-transform duration-500"
+              style={{
+                transform: `scaleY(${clampedGhostHumid}%)`,
+              }}
+            >
+              <div
+                className="absolute right-1/4 w-full border-b-3 border-teal-950
+                  sm:border-b-4"
+                style={{
+                  transform: `scaleY(${(100 * 100) / clampedGhostHumid}%)`,
+                }}
+              ></div>
+            </div>
+          )}
         </div>
       </div>
     </div>

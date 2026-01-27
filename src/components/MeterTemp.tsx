@@ -1,6 +1,15 @@
-function MeterTemp({ temp = 0 }: { temp: number }) {
+function MeterTemp({
+  currTemp,
+  ghostTemp,
+}: {
+  currTemp?: number;
+  ghostTemp?: number;
+}) {
   return (
-    <div className="flex flex-col items-center gap-1 bg-stone-700 p-2 pt-0">
+    <div
+      className="flex flex-col items-center gap-1 rounded-lg bg-stone-700 p-2
+        pt-0"
+    >
       {/* label */}
       <div className="text-center">
         <span className="text-xs font-bold">TEMPERATURE </span>
@@ -12,18 +21,51 @@ function MeterTemp({ temp = 0 }: { temp: number }) {
           className="grid h-full w-1/6 min-w-3 -translate-y-1 rounded-2xl
             border-2 bg-white"
         >
-          <div
-            className="relative z-10 col-start-1 row-start-1 h-full w-full
-              origin-bottom bg-red-500 transition-transform duration-500"
-            style={{
-              transform: `scaleY(${25 + (temp / 100) * 75}%)`,
-            }}
-          ></div>
-          <div
-            className="relative z-0 col-start-1 row-start-1 aspect-square w-2/1
-              translate-y-1.5 self-end justify-self-center rounded-full border-2
-              border-white bg-red-500"
-          ></div>
+          {currTemp !== undefined && (
+            <>
+              <div
+                className={`relative
+                ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-10" : "z-20"}
+                col-start-1 row-start-1 h-full w-full origin-bottom bg-red-500
+                transition-transform duration-500`}
+                style={{
+                  transform: `scaleY(${25 + (currTemp / 100) * 75}%)`,
+                }}
+              ></div>
+              <div
+                className={`relative
+                ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-0" : "z-10"} col-start-1
+                row-start-1 aspect-square w-2/1 translate-y-1.5 self-end
+                justify-self-center rounded-full border-2 border-white
+                bg-red-500`}
+              ></div>
+            </>
+          )}
+          {ghostTemp !== undefined && (
+            <>
+              <div
+                className="relative z-10 col-start-1 row-start-1 h-full w-full
+                  origin-bottom bg-red-400/80 transition-transform duration-500"
+                style={{
+                  transform: `scaleY(${25 + (ghostTemp / 100) * 75}%)`,
+                }}
+              >
+                <div
+                  className="absolute w-5/3 border-b-3 border-red-950
+                    sm:border-b-4"
+                  style={{
+                    transform: `scaleY(${(100 * 100) / (25 + (ghostTemp / 100) * 75)}%)`,
+                  }}
+                ></div>
+              </div>
+              <div
+                className="relative z-0 col-start-1 row-start-1 aspect-square
+                  w-2/1 translate-y-1.5 self-end justify-self-center
+                  rounded-full border-2 border-white bg-red-400/80"
+              ></div>
+              <div className="relative z-30 col-start-1 row-start-1"></div>
+            </>
+          )}
         </div>
       </div>
     </div>

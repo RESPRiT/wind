@@ -33,15 +33,41 @@ function Game() {
     (station) => station.station_id === todayStationId,
   );
 
-  // Get the most recent weather point
-  const currentWeather = weatherData?.points[weatherData.points.length - 1];
+  // Calculate averages from all weather points
+  const currentWeather = weatherData?.points.length
+    ? {
+        temperature:
+          weatherData.points.reduce(
+            (sum, point) => sum + point.temperature,
+            0,
+          ) / weatherData.points.length,
+        wind_x:
+          weatherData.points.reduce(
+            (sum, point) => sum + (point.wind_x ?? 0),
+            0,
+          ) / weatherData.points.length,
+        wind_y:
+          weatherData.points.reduce(
+            (sum, point) => sum + (point.wind_y ?? 0),
+            0,
+          ) / weatherData.points.length,
+        dewpoint:
+          weatherData.points.reduce((sum, point) => sum + point.dewpoint, 0) /
+          weatherData.points.length,
+        precip:
+          weatherData.points.reduce(
+            (sum, point) => sum + (point.precip ?? 0),
+            0,
+          ) / weatherData.points.length,
+      }
+    : null;
 
-  // Calculate wind speed and angle from components
+  // Calculate wind speed and angle from average components
   const wind = currentWeather
-    ? calculateWind(currentWeather.wind_x ?? 0, currentWeather.wind_y ?? 0)
+    ? calculateWind(currentWeather.wind_x, currentWeather.wind_y)
     : { speed: 0, angle: 0 };
 
-  // Calculate relative humidity
+  // Calculate relative humidity from average temperature and dewpoint
   const relativeHumidity = currentWeather
     ? calculateRelativeHumidity(
         currentWeather.temperature,
@@ -97,10 +123,13 @@ function Game() {
         )}
       </div>
       <div className="grid min-h-0 shrink grow grid-cols-2 grid-rows-2 gap-2">
-        <MeterTemp temp={currentWeather?.temperature ?? 0} />
-        <MeterWind angle={wind.angle} speed={wind.speed} />
-        <MeterHumid humid={relativeHumidity} />
-        <MeterPrecip precip={currentWeather?.precip ?? 0} />
+        <MeterTemp currTemp={currentWeather?.temperature} ghostTemp={90} />
+        <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 0 }} />
+        <MeterHumid currentHumid={relativeHumidity} ghostHumid={20} />
+        <MeterPrecip
+          currentPrecip={currentWeather?.precip ?? 0}
+          ghostPrecip={50}
+        />
       </div>
     </div>
   );
