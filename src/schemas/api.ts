@@ -9,7 +9,7 @@ const WeatherStationSchema = z.object({
   station_name: z.string(),
   station_network: z.string(),
   // TODO: Transform/coerce into a UTC +/- time
-  timezone: z.string(),
+  timezone: z.string().nullable(),
 });
 
 const WeatherStationsResponseSchema = z.array(WeatherStationSchema);
@@ -24,8 +24,8 @@ export type { WeatherStation, WeatherStationsResponse };
 const WeatherPointSchema = z.object({
   timestamp: z.string().transform((val) => new Date(val)),
   temperature: z.number(), // F
-  wind_x: z.number(), // mph
-  wind_y: z.number(), // mph
+  wind_x: z.number().nullable(), // mph
+  wind_y: z.number().nullable(), // mph
   dewpoint: z.number(), // F
   pressure: z.number().nullable(),
   precip: z.number().nullable(), // inches in the last hour
