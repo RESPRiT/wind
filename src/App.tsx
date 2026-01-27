@@ -6,8 +6,8 @@ const queryClient = new QueryClient();
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex h-screen w-full flex-col items-center">
-        <nav className="mb-1 h-10 w-full bg-blue-500"></nav>
+      <div className="flex h-dvh w-full flex-col items-center">
+        {/* <nav className="mb-1 h-10 w-full bg-blue-500"></nav> */}
         {/* <header className="mb-4 flex flex-col items-center">
           <div className="text-4xl font-medium tracking-tight">
             Weather Twins

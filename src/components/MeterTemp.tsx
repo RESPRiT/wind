@@ -7,7 +7,7 @@ function MeterTemp({
 }) {
   return (
     <div
-      className="flex flex-col items-center gap-1 rounded-lg bg-stone-700 p-2
+      className="flex flex-col items-center gap-1 rounded-lg bg-rose-800 p-2
         pt-0"
     >
       {/* label */}
@@ -44,24 +44,25 @@ function MeterTemp({
           {ghostTemp !== undefined && (
             <>
               <div
-                className="relative z-10 col-start-1 row-start-1 h-full w-full
-                  origin-bottom bg-red-400/80 transition-transform duration-500"
+                className="dotted relative z-10 col-start-1 row-start-1 h-full
+                  w-full origin-bottom bg-red-400 transition-transform
+                  duration-500"
                 style={{
                   transform: `scaleY(${25 + (ghostTemp / 100) * 75}%)`,
                 }}
               >
                 <div
-                  className="absolute w-5/3 border-b-3 border-red-950
-                    sm:border-b-4"
+                  className="absolute w-5/3 clamp-[border-b,3px,4px,xs,sm]
+                    border-red-950"
                   style={{
                     transform: `scaleY(${(100 * 100) / (25 + (ghostTemp / 100) * 75)}%)`,
                   }}
                 ></div>
               </div>
               <div
-                className="relative z-0 col-start-1 row-start-1 aspect-square
-                  w-2/1 translate-y-1.5 self-end justify-self-center
-                  rounded-full border-2 border-white bg-red-400/80"
+                className="dotted relative z-0 col-start-1 row-start-1
+                  aspect-square w-2/1 translate-y-1.5 self-end
+                  justify-self-center rounded-full border-2 bg-red-400"
               ></div>
               <div className="relative z-30 col-start-1 row-start-1"></div>
             </>

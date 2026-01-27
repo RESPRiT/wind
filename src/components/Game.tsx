@@ -86,15 +86,15 @@ function Game() {
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="mb-1 flex flex-[0_1_auto] justify-between">
+      <div className="mb-1 flex justify-between">
         <div className="font-bold">
           Today's Location: {todayStation?.station_name || "Loading..."}
         </div>
         <div>{formattedDate}</div>
       </div>
       <div
-        className="mb-2 flex min-h-[40vh] flex-[0_1_auto] justify-center
-          overflow-hidden rounded-md border-blue-500 focus:border-2"
+        className="mb-2 flex h-1/2 justify-center overflow-hidden rounded-md
+          border-blue-500 focus:border-2"
       >
         {todayStation !== undefined ? (
           <Map
@@ -122,14 +122,11 @@ function Game() {
           </div>
         )}
       </div>
-      <div className="grid min-h-0 shrink grow grid-cols-2 grid-rows-2 gap-2">
-        <MeterTemp currTemp={currentWeather?.temperature} ghostTemp={90} />
-        <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 0 }} />
-        <MeterHumid currentHumid={relativeHumidity} ghostHumid={20} />
-        <MeterPrecip
-          currentPrecip={currentWeather?.precip ?? 0}
-          ghostPrecip={50}
-        />
+      <div className="grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2">
+        <MeterTemp currTemp={undefined} ghostTemp={50} />
+        <MeterWind currWind={undefined} ghostWind={{ speed: 5, angle: 0 }} />
+        <MeterHumid currentHumid={undefined} ghostHumid={20} />
+        <MeterPrecip currentPrecip={undefined} ghostPrecip={50} />
       </div>
     </div>
   );
