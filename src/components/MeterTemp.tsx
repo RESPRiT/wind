@@ -19,7 +19,7 @@ function MeterTemp({
       <div className="flex aspect-square h-full items-center justify-center">
         <div
           className="grid h-full w-1/6 min-w-3 -translate-y-1 rounded-2xl
-            border-2 bg-white"
+            border-2 bg-white/90"
         >
           {currTemp !== undefined && (
             <>

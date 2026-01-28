@@ -20,10 +20,13 @@ function MeterPrecip({
         className="flex aspect-square h-full flex-col items-center
           justify-center"
       >
-        <div className="col-start-1 row-start-1 h-1/12 w-7/12 bg-white"></div>
+        <div
+          className="col-start-1 row-start-1 h-1/12 w-7/12 border-2 border-b-0
+            bg-white/90"
+        ></div>
         <div
           className="grid h-full w-1/2 overflow-hidden
-            clamp-[rounded-b,lg,2xl,xs,sm] border-2 bg-white"
+            clamp-[rounded-b,lg,2xl,xs,sm] border-2 bg-white/90"
         >
           {currentPrecip !== undefined && (
             <div

@@ -13,7 +13,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: var(--color-zinc-950);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -22,7 +22,6 @@
 }
 
 .striped {
-  opacity: 0.1;
   background: repeating-linear-gradient(
     -45deg,
     black,

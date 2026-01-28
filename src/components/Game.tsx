@@ -86,17 +86,34 @@ function Game() {
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="mb-1 flex justify-between">
+      <div className="flex justify-between">
+        <div>Score: {0}</div>
         <div className="font-bold">
-          Today's Location: {todayStation?.station_name || "Loading..."}
+          Location: {todayStation?.station_name || "Loading..."}
         </div>
-        <div>{formattedDate}</div>
       </div>
+      <div className="mb-2 font-mono text-sm">Data from ... to ...</div>
       <div
-        className="mb-2 flex h-1/2 justify-center overflow-hidden rounded-md
-          border-blue-500 focus:border-2"
+        className="relative mb-2 flex h-3/8 flex-col justify-center
+          overflow-hidden rounded-md outline-8 -outline-offset-4
+          outline-green-500"
       >
-        {todayStation !== undefined ? (
+        <div
+          className={`absolute z-10 grid h-full w-full bg-sky-500
+            transition-transform duration-500
+            ${todayStation === undefined || weatherData === undefined ? "translate-y-0" : "-translate-y-full"}`}
+        >
+          <div
+            className="striped col-start-1 row-start-1 h-full w-full opacity-10"
+          ></div>
+          <div
+            className="z-10 col-start-1 row-start-1 self-center
+              justify-self-center text-xl font-medium"
+          >
+            Loading...
+          </div>
+        </div>
+        {todayStation !== undefined && (
           <Map
             style={{
               height: "100%",
@@ -113,20 +130,25 @@ function Game() {
               zoom={8}
             ></View>
           </Map>
-        ) : (
-          <div
-            className="flex h-full w-full items-center justify-center
-              bg-white/10"
-          >
-            Loading...
-          </div>
         )}
       </div>
-      <div className="grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2">
-        <MeterTemp currTemp={undefined} ghostTemp={50} />
-        <MeterWind currWind={undefined} ghostWind={{ speed: 5, angle: 0 }} />
-        <MeterHumid currentHumid={undefined} ghostHumid={20} />
-        <MeterPrecip currentPrecip={undefined} ghostPrecip={50} />
+      <div className="mb-1 text-center font-medium">
+        Which measurement isn't real? 🔍
+      </div>
+      <div
+        className="grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2 sm:max-h-40
+          sm:grid-cols-4 sm:grid-rows-1"
+      >
+        <MeterTemp
+          currTemp={currentWeather?.temperature}
+          ghostTemp={undefined}
+        />
+        <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 0 }} />
+        <MeterHumid currentHumid={relativeHumidity} ghostHumid={undefined} />
+        <MeterPrecip
+          currentPrecip={currentWeather?.precip ?? 0}
+          ghostPrecip={undefined}
+        />
       </div>
     </div>
   );

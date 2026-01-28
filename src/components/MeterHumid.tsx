@@ -17,14 +17,14 @@ function MeterHumid({
     <div className="flex flex-col items-center rounded-lg bg-teal-800 p-2 pt-0">
       {/* label */}
       <div className="text-center">
-        <span className="text-xs font-bold">HUMIDITY </span>
+        <span className="text-xs font-bold">REL. HUMIDITY </span>
         <span className="text-xs">(%)</span>
       </div>
       {/* meter container */}
       <div className="flex aspect-square h-full">
         <div
           className="grid w-full grow overflow-hidden
-            clamp-[rounded,2xl,3xl,xs,sm] border-2 bg-white"
+            clamp-[rounded,2xl,3xl,xs,sm] border-2 bg-white/90"
         >
           {clampedCurrentHumid !== undefined && (
             <div
