@@ -1,5 +1,5 @@
 function MeterPrecip({
-  currentPrecip,
+  currentPrecip = 0,
   ghostPrecip,
 }: {
   currentPrecip?: number;
@@ -28,33 +28,29 @@ function MeterPrecip({
           className="grid h-full w-1/2 overflow-hidden
             clamp-[rounded-b,lg,2xl,xs,sm] border-2 bg-white/90"
         >
-          {currentPrecip !== undefined && (
+          <div
+            className="relative z-20 col-start-1 row-start-1 h-full w-full
+              origin-bottom bg-blue-500 transition-transform duration-500"
+            style={{
+              transform: `scaleY(${currentPrecip}%)`,
+            }}
+          ></div>
+          <div
+            className={`dotted relative z-10 col-start-1 row-start-1 h-full
+              w-full origin-bottom bg-blue-300 transition-all duration-500
+              ${ghostPrecip !== undefined ? "opacity-100" : "opacity-0"}`}
+            style={{
+              transform: `scaleY(${ghostPrecip ?? 0}%)`,
+            }}
+          >
             <div
-              className="relative z-20 col-start-1 row-start-1 h-full w-full
-                origin-bottom bg-blue-500 transition-transform duration-500"
+              className="absolute right-1/3 clamp-[h,0,1,xs,sm] w-full
+                clamp-[border-b,3px,4px,xs,sm] border-blue-900"
               style={{
-                transform: `scaleY(${currentPrecip}%)`,
+                transform: `scaleY(${ghostPrecip && ghostPrecip > 0 ? (100 * 100) / ghostPrecip : 0}%)`,
               }}
             ></div>
-          )}
-          {ghostPrecip !== undefined && (
-            <div
-              className="dotted relative z-10 col-start-1 row-start-1 h-full
-                w-full origin-bottom bg-blue-300 transition-transform
-                duration-500"
-              style={{
-                transform: `scaleY(${ghostPrecip}%)`,
-              }}
-            >
-              <div
-                className="absolute right-1/3 clamp-[h,0,1,xs,sm] w-full
-                  clamp-[border-b,3px,4px,xs,sm] border-blue-900"
-                style={{
-                  transform: `scaleY(${(100 * 100) / ghostPrecip}%)`,
-                }}
-              ></div>
-            </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

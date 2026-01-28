@@ -33,8 +33,7 @@ function Game() {
     (station) => station.station_id === todayStationId,
   );
 
-  // Calculate averages from all weather points
-  const currentWeather = weatherData?.points.length
+  const averageWeather = weatherData?.points.length
     ? {
         temperature:
           weatherData.points.reduce(
@@ -62,27 +61,28 @@ function Game() {
       }
     : null;
 
-  // Calculate wind speed and angle from average components
-  const wind = currentWeather
-    ? calculateWind(currentWeather.wind_x, currentWeather.wind_y)
+  const wind = averageWeather
+    ? calculateWind(averageWeather.wind_x, averageWeather.wind_y)
     : { speed: 0, angle: 0 };
 
-  // Calculate relative humidity from average temperature and dewpoint
-  const relativeHumidity = currentWeather
+  const relativeHumidity = averageWeather
     ? calculateRelativeHumidity(
-        currentWeather.temperature,
-        currentWeather.dewpoint,
+        averageWeather.temperature,
+        averageWeather.dewpoint,
       )
     : 0;
 
-  // Get today's date
-  const today = new Date();
-  const formattedDate = today.toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const dateRangeText = weatherData
+    ? `Data from ${weatherData.start_date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })} to ${weatherData.end_date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })}`
+    : "Data from ... to ...";
 
   return (
     <div className="flex h-full w-full flex-col">
@@ -92,9 +92,11 @@ function Game() {
           Location: {todayStation?.station_name || "Loading..."}
         </div>
       </div>
-      <div className="mb-2 font-mono text-sm">Data from ... to ...</div>
+      <div className="mb-2 font-mono clamp-[text,xs,sm,xs,sm]">
+        {dateRangeText}
+      </div>
       <div
-        className="relative mb-2 flex h-3/8 flex-col justify-center
+        className="relative mb-2 flex h-4/9 flex-col justify-center
           overflow-hidden rounded-md outline-8 -outline-offset-4
           outline-green-500"
       >
@@ -132,21 +134,21 @@ function Game() {
           </Map>
         )}
       </div>
-      <div className="mb-1 text-center font-medium">
+      {/* <div className="mb-1 text-center font-medium">
         Which measurement isn't real? 🔍
-      </div>
+      </div> */}
       <div
-        className="grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2 sm:max-h-40
-          sm:grid-cols-4 sm:grid-rows-1"
+        className="mt-1 grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2
+          sm:max-h-40 sm:grid-cols-4 sm:grid-rows-1"
       >
         <MeterTemp
-          currTemp={currentWeather?.temperature}
+          currTemp={averageWeather?.temperature}
           ghostTemp={undefined}
         />
-        <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 0 }} />
+        <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 50 }} />
         <MeterHumid currentHumid={relativeHumidity} ghostHumid={undefined} />
         <MeterPrecip
-          currentPrecip={currentWeather?.precip ?? 0}
+          currentPrecip={averageWeather?.precip ?? 0}
           ghostPrecip={undefined}
         />
       </div>

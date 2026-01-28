@@ -1,5 +1,5 @@
 function MeterTemp({
-  currTemp,
+  currTemp = 0,
   ghostTemp,
 }: {
   currTemp?: number;
@@ -21,52 +21,44 @@ function MeterTemp({
           className="grid h-full w-1/6 min-w-3 -translate-y-1 rounded-2xl
             border-2 bg-white/90"
         >
-          {currTemp !== undefined && (
-            <>
-              <div
-                className={`relative
-                ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-10" : "z-20"}
-                col-start-1 row-start-1 h-full w-full origin-bottom bg-red-500
-                transition-transform duration-500`}
-                style={{
-                  transform: `scaleY(${25 + (currTemp / 100) * 75}%)`,
-                }}
-              ></div>
-              <div
-                className={`relative
-                ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-0" : "z-10"} col-start-1
-                row-start-1 aspect-square w-2/1 translate-y-1.5 self-end
-                justify-self-center rounded-full border-2 border-white
-                bg-red-500`}
-              ></div>
-            </>
-          )}
-          {ghostTemp !== undefined && (
-            <>
-              <div
-                className="dotted relative z-10 col-start-1 row-start-1 h-full
-                  w-full origin-bottom bg-red-400 transition-transform
-                  duration-500"
-                style={{
-                  transform: `scaleY(${25 + (ghostTemp / 100) * 75}%)`,
-                }}
-              >
-                <div
-                  className="absolute w-5/3 clamp-[border-b,3px,4px,xs,sm]
-                    border-red-950"
-                  style={{
-                    transform: `scaleY(${(100 * 100) / (25 + (ghostTemp / 100) * 75)}%)`,
-                  }}
-                ></div>
-              </div>
-              <div
-                className="dotted relative z-0 col-start-1 row-start-1
-                  aspect-square w-2/1 translate-y-1.5 self-end
-                  justify-self-center rounded-full border-2 bg-red-400"
-              ></div>
-              <div className="relative z-30 col-start-1 row-start-1"></div>
-            </>
-          )}
+          <div
+            className={`relative
+              ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-10" : "z-20"} col-start-1
+              row-start-1 h-full w-full origin-bottom bg-red-500
+              transition-transform duration-500`}
+            style={{
+              transform: `scaleY(${25 + (currTemp / 100) * 75}%)`,
+            }}
+          ></div>
+          <div
+            className={`relative
+              ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-0" : "z-10"} col-start-1
+              row-start-1 aspect-square w-2/1 translate-y-1.5 self-end
+              justify-self-center rounded-full border-2 border-white bg-red-500`}
+          ></div>
+          <div
+            className={`dotted relative z-10 col-start-1 row-start-1 h-full
+              w-full origin-bottom bg-red-400 transition-all duration-500
+              ${ghostTemp !== undefined ? "opacity-100" : "opacity-0"}`}
+            style={{
+              transform: `scaleY(${25 + ((ghostTemp ?? 0) / 100) * 75}%)`,
+            }}
+          >
+            <div
+              className="absolute w-5/3 clamp-[border-b,3px,4px,xs,sm]
+                border-red-950"
+              style={{
+                transform: `scaleY(${(100 * 100) / (25 + ((ghostTemp ?? 0) / 100) * 75)}%)`,
+              }}
+            ></div>
+          </div>
+          <div
+            className={`dotted relative z-0 col-start-1 row-start-1
+              aspect-square w-2/1 translate-y-1.5 self-end justify-self-center
+              rounded-full border-2 bg-red-400 transition-opacity
+              ${ghostTemp !== undefined ? "opacity-100" : "opacity-0"}`}
+          ></div>
+          <div className="relative z-30 col-start-1 row-start-1"></div>
         </div>
       </div>
     </div>
