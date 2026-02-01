@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Game from "./components/Game";
+import { GameProvider } from "./contexts/GameContext";
 
 const queryClient = new QueryClient();
 
@@ -15,7 +16,9 @@ function App() {
           <div className="text-sm">a weather-guessing daily game</div>
         </header> */}
         <main className="h-full w-full max-w-2xl p-2">
-          <Game />
+          <GameProvider>
+            <Game />
+          </GameProvider>
         </main>
       </div>
     </QueryClientProvider>

@@ -8,10 +8,11 @@ import MeterTemp from "./MeterTemp";
 import MeterWind from "./MeterWind";
 import { useGeographic } from "ol/proj";
 import OSM from "ol/source/OSM";
+import { useGameState } from "../contexts/GameContext";
 
 function Game() {
+  const { score, prevLocations, nextLocations, choices } = useGameState();
   useGeographic();
-  // Fetch all weather stations
   const { data: stations } = useQuery({
     queryKey: ["stations"],
     queryFn: fetchStations,
@@ -21,14 +22,12 @@ function Game() {
   // For now, using a hard-coded station ID
   const todayStationId = "OMAA"; // Abu Dhabi International Airport
 
-  // Fetch weather data for today's location
   const { data: weatherData } = useQuery({
     queryKey: ["weather", todayStationId],
     queryFn: () => fetchWeatherData(todayStationId),
     enabled: !!todayStationId,
   });
 
-  // Find today's station from the stations list
   const todayStation = stations?.find(
     (station) => station.station_id === todayStationId,
   );
@@ -87,7 +86,7 @@ function Game() {
   return (
     <div className="flex h-full w-full flex-col">
       <div className="flex justify-between">
-        <div>Score: {0}</div>
+        <div>Score: {score}</div>
         <div className="font-bold">
           Location: {todayStation?.station_name || "Loading..."}
         </div>
@@ -129,7 +128,7 @@ function Game() {
                   ? [todayStation.longitude, todayStation.latitude]
                   : [0, 0]
               }
-              zoom={8}
+              zoom={4}
             ></View>
           </Map>
         )}
@@ -141,15 +140,12 @@ function Game() {
         className="mt-1 grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2
           sm:max-h-40 sm:grid-cols-4 sm:grid-rows-1"
       >
-        <MeterTemp
-          currTemp={averageWeather?.temperature}
-          ghostTemp={undefined}
-        />
+        <MeterTemp currTemp={averageWeather?.temperature} ghostTemp={90} />
         <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 50 }} />
-        <MeterHumid currentHumid={relativeHumidity} ghostHumid={undefined} />
+        <MeterHumid currentHumid={relativeHumidity} ghostHumid={30} />
         <MeterPrecip
           currentPrecip={averageWeather?.precip ?? 0}
-          ghostPrecip={undefined}
+          ghostPrecip={20}
         />
       </div>
     </div>
