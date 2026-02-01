@@ -1,16 +1,31 @@
+import { useGameState } from "../contexts/GameContext";
+
 function MeterHumid({
-  currentHumid = 0,
+  currHumid = 0,
   ghostHumid,
 }: {
-  currentHumid?: number;
+  currHumid?: number;
   ghostHumid?: number;
 }) {
+  const { toggleChoice } = useGameState();
   // Humidity is already in percentage (0-100)
-  const clampedCurrentHumid = Math.max(0, Math.min(100, currentHumid));
+  const clampedcurrHumid = Math.max(0, Math.min(100, currHumid));
   const clampedGhostHumid = Math.max(0, Math.min(100, ghostHumid ?? 0));
 
   return (
-    <div className="flex flex-col items-center rounded-lg bg-teal-800 p-2 pt-0">
+    <div
+      className="relative flex cursor-pointer flex-col items-center rounded-lg
+        bg-teal-800 p-2 pt-0"
+      onClick={() => toggleChoice("humid")}
+    >
+      {/* value badge */}
+      <div
+        className="absolute bottom-1 left-1 z-20 rounded-md border-2
+          border-teal-950 bg-white clamp-[p,0.5,1,xs,sm] text-xs font-bold
+          text-teal-950"
+      >
+        {currHumid.toFixed(0)}%
+      </div>
       {/* label */}
       <div className="text-center">
         <span className="text-xs font-bold">REL. HUMIDITY </span>
@@ -24,11 +39,11 @@ function MeterHumid({
         >
           <div
             className={`relative
-              ${clampedCurrentHumid > clampedGhostHumid ? "z-10" : "z-20"}
+              ${clampedcurrHumid > clampedGhostHumid ? "z-10" : "z-20"}
               col-start-1 row-start-1 h-full w-full origin-bottom bg-teal-600
               transition-transform duration-500`}
             style={{
-              transform: `scaleY(${clampedCurrentHumid}%)`,
+              transform: `scaleY(${clampedcurrHumid}%)`,
             }}
           ></div>
           <div

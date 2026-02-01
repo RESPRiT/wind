@@ -1,3 +1,5 @@
+import { useGameState } from "../contexts/GameContext";
+
 function MeterWind({
   currWind = { speed: 0, angle: 0 },
   ghostWind,
@@ -11,8 +13,21 @@ function MeterWind({
     angle: number;
   };
 }) {
+  const { choices, toggleChoice } = useGameState();
   return (
-    <div className="flex flex-col gap-1 rounded-lg bg-yellow-800 p-2 pt-0">
+    <div
+      className="relative flex cursor-pointer flex-col gap-1 rounded-lg
+        bg-yellow-800 p-2 pt-0 active:translate-0.5"
+      onClick={() => toggleChoice("wind")}
+    >
+      {/* value badge */}
+      <div
+        className="absolute bottom-1 left-1 rounded-md border-2
+          border-yellow-950 bg-white clamp-[p,0.5,1,xs,sm] text-xs font-bold
+          text-yellow-950"
+      >
+        {currWind.speed.toFixed(0)}mph
+      </div>
       {/* label */}
       <div className="text-center">
         <span className="text-xs font-bold">WIND </span>
@@ -41,7 +56,7 @@ function MeterWind({
           >
             <div
               className="col-start-1 row-start-1 h-1/2 clamp-[w,0.5,1,xs,sm]
-                origin-bottom translate-y-1/4 scale-y-125 bg-white"
+                origin-bottom translate-y-1/4 scale-y-120 bg-white"
             ></div>
             {/* <div
               className="col-start-1 row-start-1 h-0 w-0 translate-y-1

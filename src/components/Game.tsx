@@ -83,7 +83,7 @@ function Game() {
         <MeterWind currWind={wind} ghostWind={{ speed: 5, angle: 50 }} />
         <MeterHumid currentHumid={relativeHumidity} ghostHumid={30} />
         <MeterPrecip
-          currentPrecip={averageWeather?.precip ?? 0}
+          currPrecip={averageWeather?.precip ?? 0}
           ghostPrecip={20}
         />
       </div>

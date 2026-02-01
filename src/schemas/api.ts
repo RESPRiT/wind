@@ -21,12 +21,13 @@ export { WeatherStationSchema, WeatherStationsResponseSchema };
 export type { WeatherStation, WeatherStationsResponse };
 
 // response schema historical_weather?station={station_id}
+// seems like pretty much every datapoint can be null
 const WeatherPointSchema = z.object({
   timestamp: z.string().transform((val) => new Date(val)),
-  temperature: z.number(), // F
+  temperature: z.number().nullable(), // F
   wind_x: z.number().nullable(), // mph
   wind_y: z.number().nullable(), // mph
-  dewpoint: z.number(), // F
+  dewpoint: z.number().nullable(), // F
   pressure: z.number().nullable(),
   precip: z.number().nullable(), // inches in the last hour
 });

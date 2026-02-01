@@ -1,3 +1,5 @@
+import { useGameState } from "../contexts/GameContext";
+
 function MeterTemp({
   currTemp = 0,
   ghostTemp,
@@ -5,11 +7,20 @@ function MeterTemp({
   currTemp?: number;
   ghostTemp?: number;
 }) {
+  const { toggleChoice } = useGameState();
   return (
     <div
-      className="flex flex-col items-center gap-1 rounded-lg bg-rose-800 p-2
-        pt-0"
+      className="relative flex cursor-pointer flex-col items-center gap-1
+        rounded-lg bg-rose-800 p-2 pt-0"
+      onClick={() => toggleChoice("temp")}
     >
+      {/* value badge */}
+      <div
+        className="absolute bottom-1 left-1 rounded-md border-2 border-rose-950
+          bg-white clamp-[p,0.5,1,xs,sm] text-xs font-bold text-rose-950"
+      >
+        {currTemp.toFixed(0)}°F
+      </div>
       {/* label */}
       <div className="text-center">
         <span className="text-xs font-bold">TEMPERATURE </span>
