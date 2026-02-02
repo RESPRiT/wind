@@ -14,17 +14,23 @@ function MeterWind({
   };
 }) {
   const { choices, toggleChoice } = useGameState();
+  const isGrayscale = !choices.current.wind;
   return (
     <div
-      className="relative flex cursor-pointer flex-col gap-1 rounded-lg
-        bg-yellow-800 p-2 pt-0 active:opacity-80"
+      className={`relative flex cursor-pointer flex-col gap-1 rounded-lg p-2
+        pt-0 outline-white transition-transform duration-25 select-none
+        hover:outline-2 active:translate-y-0.5 active:opacity-80
+        ${isGrayscale ? "bg-gray-700" : "bg-yellow-800"}`}
       onClick={() => toggleChoice("wind")}
     >
       {/* value badge */}
       <div
-        className="absolute bottom-1 left-1 z-20 rounded-md border-2
-          border-yellow-950 bg-white clamp-[p,0.5,1,xs,sm] text-xs font-bold
-          text-yellow-950"
+        className={`absolute bottom-1 left-1 z-20 rounded-md border-2 bg-white
+          clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
+            isGrayscale
+              ? "border-gray-950 text-gray-950"
+              : "border-yellow-950 text-yellow-950"
+          }`}
       >
         {currWind.speed.toFixed(0)}mph
       </div>
@@ -41,9 +47,10 @@ function MeterWind({
             bg-yellow-800"
         ></div> */}
         <div
-          className="col-start-1 row-start-1 grid aspect-square h-full
+          className={`col-start-1 row-start-1 grid aspect-square h-full
             justify-center justify-items-center overflow-hidden rounded-full
-            border-3 bg-yellow-500 clamp-[p,0,1,xs,sm]"
+            border-3 clamp-[p,0,1,xs,sm]
+            ${isGrayscale ? "bg-gray-500" : "bg-yellow-500"}`}
         >
           {/* arrow container */}
           <div
@@ -72,20 +79,22 @@ function MeterWind({
           {/* ghost meter */}
           <div
             className={`relative z-10 col-start-1 row-start-1 grid h-full w-full
-              justify-center justify-items-center transition-all duration-500
+              justify-center justify-items-center transition-transform
+              duration-500
               ${ghostWind !== undefined ? "opacity-100" : "opacity-0"}`}
             style={{
               transform: `rotate(${ghostWind?.angle ?? 0}deg)`,
             }}
           >
             <div
-              className="dotted col-start-1 row-start-1 h-1/2
-                clamp-[w,0.5,1,xs,sm] origin-bottom bg-yellow-400"
+              className={`dotted col-start-1 row-start-1 h-1/2
+                clamp-[w,0.5,1,xs,sm] origin-bottom
+                ${isGrayscale ? "bg-gray-400" : "bg-yellow-400"}`}
             ></div>
             <div
-              className="dotted col-start-1 row-start-1 h-1/2
+              className={`dotted col-start-1 row-start-1 h-1/2
                 clamp-[w,0.5,1,xs,sm] origin-bottom translate-y-1/4 scale-y-125
-                bg-yellow-400"
+                ${isGrayscale ? "bg-gray-400" : "bg-yellow-400"}`}
             ></div>
             {/* <div
               className="col-start-1 row-start-1 h-0 w-0 translate-y-1
@@ -94,12 +103,14 @@ function MeterWind({
                 border-l-transparent"
             ></div> */}
             <div
-              className="dotted col-start-1 row-start-1 clamp-[h,2,4,xs,sm]
-                clamp-[w,2,4,xs,sm] self-center rounded-full bg-yellow-400"
+              className={`dotted col-start-1 row-start-1 clamp-[h,2,4,xs,sm]
+                clamp-[w,2,4,xs,sm] self-center rounded-full
+                ${isGrayscale ? "bg-gray-400" : "bg-yellow-400"}`}
             ></div>
             <div
-              className="absolute -top-1/12 col-start-1 row-start-1
-                clamp-[h,3,4,xs,sm] w-1 self-start bg-yellow-950"
+              className={`absolute -top-1/12 col-start-1 row-start-1
+                clamp-[h,3,4,xs,sm] w-1 self-start
+                ${isGrayscale ? "bg-gray-950" : "bg-yellow-950"}`}
             ></div>
           </div>
         </div>

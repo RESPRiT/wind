@@ -49,23 +49,31 @@ function Game() {
           </div>
         </div>
         <div
-          className="ml-2 flex clamp-[w,7,8,xs,sm] items-center justify-center
-            rounded-xl border active:bg-white/10"
+          className="mb-1 ml-2 flex clamp-[w,7,8,xs,sm] cursor-pointer
+            items-center justify-center rounded-xl border hover:bg-white/5
+            active:bg-white/15"
         >
           ?
         </div>
       </div>
       {/* map container */}
       <div
-        className="relative mb-2 flex h-4/9 flex-col justify-center
+        className={`relative mb-2 flex h-4/9 flex-col justify-center
           overflow-hidden rounded-md outline-8 -outline-offset-4
-          outline-green-500"
+          outline-green-500`}
       >
         <div
+          className={`absolute top-[calc(50%-1rem)] left-[calc(50%-1rem)] z-20
+            h-8 w-8 rotate-225 rounded-full rounded-tl-none bg-red-600
+            transition-transform duration-300 ease-out
+            ${isLoading ? "-translate-y-[40dvh]" : "translate-y-0"}`}
+        ></div>
+        <div
           className={`absolute right-1 bottom-1 z-20
-            ${isLoading || Object.values(choices.current).some((v) => v === undefined) ? "translate-y-12" : "translate-y-0"}
-            rounded-2xl rounded-br-none border-2 border-black bg-green-600 p-2
-            text-sm font-medium transition-transform duration-300`}
+            ${isLoading || Object.values(choices.current).every((v) => v === undefined) ? "translate-y-12" : "translate-y-0"}
+            cursor-pointer rounded-2xl rounded-br-none border-2 border-black
+            bg-green-600 p-2 text-sm font-medium transition-transform
+            duration-300 select-none hover:bg-green-700 active:bg-green-500`}
           onClick={nextLocation}
         >
           SUBMIT
@@ -87,7 +95,7 @@ function Game() {
             className="striped col-start-1 row-start-1 h-full w-full opacity-10"
           ></div>
           <div
-            className="z-10 col-start-1 row-start-1 self-center
+            className="z-30 col-start-1 row-start-1 self-center
               justify-self-center text-xl font-medium"
           >
             Loading...
@@ -107,7 +115,7 @@ function Game() {
             <View
               center={location ? [location.long, location.lat] : [0, 0]}
               zoom={4}
-            ></View>
+            />
           </Map>
         )}
       </div>
@@ -118,13 +126,10 @@ function Game() {
         className="mt-1 grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2
           sm:max-h-40 sm:grid-cols-4 sm:grid-rows-1"
       >
-        <MeterTemp currTemp={location?.temp} ghostTemp={90} />
-        <MeterWind
-          currWind={location?.wind}
-          ghostWind={{ speed: 5, angle: 50 }}
-        />
-        <MeterHumid currHumid={location?.humid} ghostHumid={30} />
-        <MeterPrecip currPrecip={location?.precip} ghostPrecip={20} />
+        <MeterTemp ghostTemp={location?.temp} />
+        <MeterWind ghostWind={location?.wind} />
+        <MeterHumid ghostHumid={location?.humid} />
+        <MeterPrecip ghostPrecip={location?.precip} />
       </div>
     </div>
   );

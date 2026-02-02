@@ -7,22 +7,25 @@ function MeterHumid({
   currHumid?: number;
   ghostHumid?: number;
 }) {
-  const { toggleChoice } = useGameState();
+  const { choices, toggleChoice } = useGameState();
+  const isGrayscale = !choices.current.humid;
   // Humidity is already in percentage (0-100)
   const clampedcurrHumid = Math.max(0, Math.min(100, currHumid));
   const clampedGhostHumid = Math.max(0, Math.min(100, ghostHumid ?? 0));
 
   return (
     <div
-      className="relative flex cursor-pointer flex-col items-center rounded-lg
-        bg-teal-800 p-2 pt-0 active:opacity-80"
+      className={`relative flex cursor-pointer flex-col items-center rounded-lg
+        p-2 pt-0 outline-white transition-transform duration-25 select-none
+        hover:outline-2 active:translate-y-0.5 active:opacity-80
+        ${isGrayscale ? "bg-gray-700" : "bg-teal-800"}`}
       onClick={() => toggleChoice("humid")}
     >
       {/* value badge */}
       <div
-        className="absolute bottom-1 left-1 z-20 rounded-md border-2
-          border-teal-950 bg-white clamp-[p,0.5,1,xs,sm] text-xs font-bold
-          text-teal-950"
+        className={`absolute bottom-1 left-1 z-20 rounded-md border-2 bg-white
+          clamp-[p,0.5,1,xs,sm] text-xs font-bold
+          ${isGrayscale ? "border-gray-950 text-gray-950" : "border-teal-950 text-teal-950"}`}
       >
         {currHumid.toFixed(0)}%
       </div>
@@ -40,23 +43,26 @@ function MeterHumid({
           <div
             className={`relative
               ${clampedcurrHumid > clampedGhostHumid ? "z-10" : "z-20"}
-              col-start-1 row-start-1 h-full w-full origin-bottom bg-teal-600
-              transition-transform duration-500`}
+              col-start-1 row-start-1 h-full w-full origin-bottom
+              transition-transform duration-500
+              ${isGrayscale ? "bg-gray-600" : "bg-teal-600"}`}
             style={{
               transform: `scaleY(${clampedcurrHumid}%)`,
             }}
           ></div>
           <div
             className={`dotted relative z-10 col-start-1 row-start-1 h-full
-              w-full origin-bottom bg-teal-400 transition-all duration-500
-              ${ghostHumid !== undefined ? "opacity-100" : "opacity-0"}`}
+              w-full origin-bottom transition-transform duration-500
+              ${ghostHumid !== undefined ? "opacity-100" : "opacity-0"}
+              ${isGrayscale ? "bg-gray-400" : "bg-teal-400"}`}
             style={{
               transform: `scaleY(${clampedGhostHumid}%)`,
             }}
           >
             <div
-              className="absolute right-1/4 w-full
-                clamp-[border-b,3px,4px,xs,sm] border-teal-950"
+              className={`absolute right-1/4 w-full
+                clamp-[border-b,3px,4px,xs,sm]
+                ${isGrayscale ? "border-gray-950" : "border-teal-950"}`}
               style={{
                 transform: `scaleY(${clampedGhostHumid > 0 ? (100 * 100) / clampedGhostHumid : 0}%)`,
               }}
