@@ -7,7 +7,7 @@ function MeterPrecip({
   currPrecip?: number;
   ghostPrecip?: number;
 }) {
-  const { choices, toggleChoice } = useGameState();
+  const { choices, toggleChoice, showResults, correctness } = useGameState();
   const isGrayscale = !choices.current.precip;
 
   // scale precipitation from [0, 2.0]
@@ -18,27 +18,39 @@ function MeterPrecip({
     ghostPrecip !== undefined ? precipToPercentage(ghostPrecip) : undefined;
 
   const badgeValue =
-    ghostPrecip !== undefined
-      ? `${ghostPrecip.toFixed(2)}"/hr?`
-      : currPrecip !== undefined
-        ? `${currPrecip.toFixed(2)}"/hr`
+    currPrecip !== undefined
+      ? `${currPrecip.toFixed(2)}"/hr`
+      : ghostPrecip !== undefined
+        ? `${ghostPrecip.toFixed(2)}"/hr?`
         : "";
 
   return (
     <div
-      className={`relative flex cursor-pointer flex-col items-center gap-1
+      className={`relative flex flex-col items-center gap-1
         rounded-lg p-2 pt-0 outline-white transition-transform duration-25
-        select-none hover:outline-2 active:translate-y-0.5 active:opacity-80
+        select-none
+        ${showResults ? "cursor-default" : "cursor-pointer hover:outline-2 active:translate-y-0.5 active:opacity-80"}
         ${isGrayscale ? "bg-gray-700" : "bg-sky-800"}`}
-      onClick={() => toggleChoice("precip")}
+      onClick={() => !showResults && toggleChoice("precip")}
     >
       {/* value badge */}
       <div
-        className={`absolute bottom-1 left-1 rounded-md border-2 bg-white
+        className={`absolute bottom-1 left-1 z-20 rounded-md border-2
           clamp-[p,0.5,1,xs,sm] text-xs font-bold
-          ${isGrayscale ? "border-gray-950 text-gray-950" : "border-sky-950 text-sky-950"}`}
+          ${
+            showResults && correctness
+              ? correctness.precip
+                ? "bg-green-500 border-green-950 text-white"
+                : "bg-red-500 border-red-950 text-white"
+              : isGrayscale
+                ? "bg-white border-gray-950 text-gray-950"
+                : "bg-white border-sky-950 text-sky-950"
+          }`}
       >
         {badgeValue}
+      </div>
+      <div className={`absolute right-2 bottom-1 text-center text-lg ${showResults ? "opacity-50" : ""}`}>
+        {isGrayscale ? "×" : "✓"}
       </div>
       {/* label */}
       <div className="text-center">

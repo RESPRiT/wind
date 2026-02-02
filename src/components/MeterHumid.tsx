@@ -7,33 +7,50 @@ function MeterHumid({
   currHumid?: number;
   ghostHumid?: number;
 }) {
-  const { choices, toggleChoice } = useGameState();
+  const { choices, toggleChoice, showResults, correctness } = useGameState();
   const isGrayscale = !choices.current.humid;
   const clampedcurrHumid = Math.max(0, Math.min(100, currHumid ?? 0));
   const clampedGhostHumid = Math.max(0, Math.min(100, ghostHumid ?? 0));
 
   const badgeValue =
-    ghostHumid !== undefined
-      ? `${ghostHumid.toFixed(0)}%?`
-      : currHumid !== undefined
-        ? `${currHumid.toFixed(0)}%`
+    currHumid !== undefined
+      ? `${currHumid.toFixed(0)}%`
+      : ghostHumid !== undefined
+        ? `${ghostHumid.toFixed(0)}%?`
         : "";
 
   return (
     <div
-      className={`relative flex cursor-pointer flex-col items-center rounded-lg
-        p-2 pt-0 outline-white transition-transform duration-25 select-none
-        hover:outline-2 active:translate-y-0.5 active:opacity-80
-        ${isGrayscale ? "bg-gray-700" : "bg-teal-800"}`}
-      onClick={() => toggleChoice("humid")}
+      className={`relative flex flex-col items-center rounded-lg
+        clamp-[p,3,4,xs,sm] pt-0 outline-white transition-transform duration-25
+        select-none ${
+          showResults
+            ? "cursor-default"
+            : `cursor-pointer hover:outline-2 active:translate-y-0.5
+              active:opacity-80`
+        } ${isGrayscale ? "bg-gray-700" : "bg-teal-800"}`}
+      onClick={() => !showResults && toggleChoice("humid")}
     >
       {/* value badge */}
       <div
-        className={`absolute bottom-1 left-1 z-20 rounded-md border-2 bg-white
-          clamp-[p,0.5,1,xs,sm] text-xs font-bold
-          ${isGrayscale ? "border-gray-950 text-gray-950" : "border-teal-950 text-teal-950"}`}
+        className={`absolute bottom-1 left-1 z-40 rounded-md border-2
+          clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
+            showResults && correctness
+              ? correctness.humid
+                ? "border-green-950 bg-green-500 text-white"
+                : "border-red-950 bg-red-500 text-white"
+              : isGrayscale
+                ? "border-gray-950 bg-white text-gray-950"
+                : "border-teal-950 bg-white text-teal-950"
+          }`}
       >
         {badgeValue}
+      </div>
+      <div
+        className={`absolute right-2 bottom-1 text-center text-lg
+          ${showResults ? "opacity-50" : ""}`}
+      >
+        {isGrayscale ? "×" : "✓"}
       </div>
       {/* label */}
       <div className="text-center">

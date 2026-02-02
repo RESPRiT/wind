@@ -13,7 +13,7 @@ function MeterWind({
     angle: number;
   };
 }) {
-  const { choices, toggleChoice } = useGameState();
+  const { choices, toggleChoice, showResults, correctness } = useGameState();
   const isGrayscale = !choices.current.wind;
 
   // scale wind speed from [0, 30]
@@ -36,30 +36,43 @@ function MeterWind({
     ghostPercentage !== undefined ? percentageToDegrees(ghostPercentage) : -135;
 
   const badgeValue =
-    ghostWind?.speed !== undefined
-      ? `${ghostWind.speed.toFixed(0)}mph?`
-      : currWind?.speed !== undefined
-        ? `${currWind.speed.toFixed(0)}mph`
+    currWind?.speed !== undefined
+      ? `${currWind.speed.toFixed(0)}mph`
+      : ghostWind?.speed !== undefined
+        ? `${ghostWind.speed.toFixed(0)}mph?`
         : "";
 
   return (
     <div
-      className={`relative flex cursor-pointer flex-col gap-1 rounded-lg p-2
-        pt-0 outline-white transition-transform duration-25 select-none
-        hover:outline-2 active:translate-y-0.5 active:opacity-80
-        ${isGrayscale ? "bg-gray-700" : "bg-yellow-800"}`}
-      onClick={() => toggleChoice("wind")}
+      className={`relative flex flex-col gap-1 rounded-lg p-2 pt-0
+        transition-transform duration-30 select-none hover:outline-white ${
+          showResults
+            ? "cursor-default"
+            : `cursor-pointer hover:outline-2 active:translate-y-0.5
+              active:opacity-80`
+        } ${isGrayscale ? "bg-gray-700" : "bg-yellow-800"}`}
+      onClick={() => !showResults && toggleChoice("wind")}
     >
       {/* value badge */}
       <div
-        className={`absolute bottom-1 left-1 z-20 rounded-md border-2 bg-white
+        className={`absolute bottom-1 left-1 z-20 rounded-md border-2
           clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
-            isGrayscale
-              ? "border-gray-950 text-gray-950"
-              : "border-yellow-950 text-yellow-950"
+            showResults && correctness
+              ? correctness.wind
+                ? "border-green-950 bg-green-500 text-white"
+                : "border-red-950 bg-red-500 text-white"
+              : isGrayscale
+                ? "border-gray-950 bg-white text-gray-950"
+                : "border-yellow-950 bg-white text-yellow-950"
           }`}
       >
         {badgeValue}
+      </div>
+      <div
+        className={`absolute right-2 bottom-1 text-center text-lg
+          ${showResults ? "opacity-50" : ""}`}
+      >
+        {isGrayscale ? "×" : "✓"}
       </div>
       {/* label */}
       <div className="text-center">
@@ -117,12 +130,12 @@ function MeterWind({
             <div
               className={`dotted col-start-1 row-start-1 h-1/2
                 clamp-[w,0.5,1,xs,sm] origin-bottom
-                ${isGrayscale ? "bg-gray-400" : "bg-yellow-400"}`}
+                ${isGrayscale ? "bg-gray-400" : "bg-yellow-300"}`}
             ></div>
             <div
               className={`dotted col-start-1 row-start-1 h-1/2
                 clamp-[w,0.5,1,xs,sm] origin-bottom translate-y-1/4 scale-y-125
-                ${isGrayscale ? "bg-gray-400" : "bg-yellow-400"}`}
+                ${isGrayscale ? "bg-gray-400" : "bg-yellow-300"}`}
             ></div>
             {/* <div
               className="col-start-1 row-start-1 h-0 w-0 translate-y-1
@@ -133,7 +146,7 @@ function MeterWind({
             <div
               className={`dotted col-start-1 row-start-1 clamp-[h,2,4,xs,sm]
                 clamp-[w,2,4,xs,sm] self-center rounded-full
-                ${isGrayscale ? "bg-gray-400" : "bg-yellow-400"}`}
+                ${isGrayscale ? "bg-gray-400" : "bg-yellow-300"}`}
             ></div>
             <div
               className={`absolute -top-1/12 col-start-1 row-start-1
