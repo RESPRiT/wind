@@ -16,6 +16,12 @@ function Game() {
 
   const location = isLoading ? null : (locations[choices.index] ?? null);
 
+  useEffect(() => {
+    if (!mapRef.current || location === null) return;
+
+    mapRef.current.getView().setCenter([location.long, location.lat]);
+  }, [location]);
+
   const dateRangeText = location
     ? `Data from ${location.startDate.toLocaleDateString("en-US", {
         month: "short",
@@ -28,35 +34,50 @@ function Game() {
       })}`
     : "Data from ... to ...";
 
-  useEffect(() => {
-    if (!mapRef.current || location === null) return;
-
-    mapRef.current.getView().setCenter([location.long, location.lat]);
-  }, [location]);
-
   return (
     <div className="flex h-full w-full flex-col">
-      <div
-        className="absolute top-0 left-0 z-50 h-16 w-20 cursor-pointer
-          bg-red-300"
-        onClick={nextLocation}
-      >
-        click
-      </div>
-      <div className="flex justify-between">
-        <div>Score: {score}</div>
-        <div className="font-bold">
-          Location: {location?.name || "Loading..."}
+      <div className="mb-2 flex justify-between">
+        <div className="flex grow flex-col">
+          <div className="flex justify-between">
+            <div>Score: {score}</div>
+            <div className="font-bold">
+              Location: {location?.name || "Loading..."}
+            </div>
+          </div>
+          <div className="font-mono clamp-[text,xs,sm,xs,sm]">
+            {dateRangeText}
+          </div>
+        </div>
+        <div
+          className="ml-2 flex clamp-[w,7,8,xs,sm] items-center justify-center
+            rounded-xl border active:bg-white/10"
+        >
+          ?
         </div>
       </div>
-      <div className="mb-2 font-mono clamp-[text,xs,sm,xs,sm]">
-        {dateRangeText}
-      </div>
+      {/* map container */}
       <div
         className="relative mb-2 flex h-4/9 flex-col justify-center
           overflow-hidden rounded-md outline-8 -outline-offset-4
           outline-green-500"
       >
+        <div
+          className={`absolute right-1 bottom-1 z-20
+            ${isLoading || Object.values(choices.current).some((v) => v === undefined) ? "translate-y-12" : "translate-y-0"}
+            rounded-2xl rounded-br-none border-2 border-black bg-green-600 p-2
+            text-sm font-medium transition-transform duration-300`}
+          onClick={nextLocation}
+        >
+          SUBMIT
+        </div>
+        <div
+          className={`absolute top-1 left-1 z-20 rounded-sm border-2
+            border-black bg-white p-1 font-mono text-xs text-black
+            transition-transform duration-500
+            ${isLoading ? "-translate-y-10" : "translate-y-0"}`}
+        >
+          [{location?.lat.toFixed(2)},{location?.long.toFixed(2)}]
+        </div>
         <div
           className={`absolute z-10 grid h-full w-full bg-sky-500
             transition-transform duration-500

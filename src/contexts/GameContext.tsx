@@ -5,10 +5,10 @@ import {
 } from "../hooks/useTodaysWeatherData";
 
 type WeatherChoice = {
-  temp: boolean;
-  wind: boolean;
-  humid: boolean;
-  precip: boolean;
+  temp?: boolean;
+  wind?: boolean;
+  humid?: boolean;
+  precip?: boolean;
 };
 
 type GameContextValue = {
@@ -29,10 +29,10 @@ const GameContext = createContext<GameContextValue | undefined>(undefined);
 export const GameProvider = ({ children }: { children: ReactNode }) => {
   const [choices, setChoices] = useState({
     current: {
-      temp: false,
-      wind: false,
-      humid: false,
-      precip: false,
+      temp: undefined,
+      wind: undefined,
+      humid: undefined,
+      precip: undefined,
     },
     previous: {},
     index: 0,
@@ -51,10 +51,10 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
   const nextLocation = () => {
     setChoices((prev) => ({
       current: {
-        temp: false,
-        wind: false,
-        humid: false,
-        precip: false,
+        temp: undefined,
+        wind: undefined,
+        humid: undefined,
+        precip: undefined,
       },
       previous: {
         ...prev.previous,
