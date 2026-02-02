@@ -17,12 +17,12 @@ function MeterWind({
   return (
     <div
       className="relative flex cursor-pointer flex-col gap-1 rounded-lg
-        bg-yellow-800 p-2 pt-0 active:translate-0.5"
+        bg-yellow-800 p-2 pt-0 active:opacity-80"
       onClick={() => toggleChoice("wind")}
     >
       {/* value badge */}
       <div
-        className="absolute bottom-1 left-1 rounded-md border-2
+        className="absolute bottom-1 left-1 z-20 rounded-md border-2
           border-yellow-950 bg-white clamp-[p,0.5,1,xs,sm] text-xs font-bold
           text-yellow-950"
       >

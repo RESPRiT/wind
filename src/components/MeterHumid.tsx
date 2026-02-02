@@ -15,7 +15,7 @@ function MeterHumid({
   return (
     <div
       className="relative flex cursor-pointer flex-col items-center rounded-lg
-        bg-teal-800 p-2 pt-0"
+        bg-teal-800 p-2 pt-0 active:opacity-80"
       onClick={() => toggleChoice("humid")}
     >
       {/* value badge */}

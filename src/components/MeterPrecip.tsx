@@ -11,7 +11,7 @@ function MeterPrecip({
   return (
     <div
       className="relative flex cursor-pointer flex-col items-center gap-1
-        rounded-lg bg-sky-800 p-2 pt-0"
+        rounded-lg bg-sky-800 p-2 pt-0 active:opacity-80"
       onClick={() => toggleChoice("precip")}
     >
       {/* value badge */}

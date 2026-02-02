@@ -35,6 +35,7 @@ function calculateAverageWeather(
   if (points.length === 0) return null;
 
   const filteredPoints = points.filter((p) => Object.values(p).includes(null));
+  if (filteredPoints.length === 0) return null;
 
   return {
     temperature:
@@ -97,6 +98,7 @@ export function useTodaysWeatherData() {
       queryKey: ["weather", station.station_id],
       queryFn: () => fetchWeatherData(station.station_id),
       enabled: !!station.station_id,
+      retry: 3,
     })),
   });
 
@@ -110,14 +112,6 @@ export function useTodaysWeatherData() {
           weatherQueries[index].isError ||
           weatherData.points.length === 0
         ) {
-          if (weatherData?.points.length === 0) {
-            console.warn(
-              `Station ${station.station_id} has no weather data points`,
-            );
-          } else if (weatherQueries[index].isError) {
-            console.log(weatherQueries[index]);
-            console.warn(`Failed to load weather for ${station.station_id}`);
-          }
           return null;
         }
 

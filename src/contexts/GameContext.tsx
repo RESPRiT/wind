@@ -1,16 +1,24 @@
 import { createContext, use, useState, type ReactNode } from "react";
-import { useTodaysWeatherData, type Location } from "../hooks/useTodaysWeatherData";
+import {
+  useTodaysWeatherData,
+  type Location,
+} from "../hooks/useTodaysWeatherData";
+
+type WeatherChoice = {
+  temp: boolean;
+  wind: boolean;
+  humid: boolean;
+  precip: boolean;
+};
 
 type GameContextValue = {
   score: number;
-  prevLocations: Location[];
-  nextLocations: Location[];
   locations: Location[];
+  nextLocation: () => void;
   choices: {
-    temp: boolean;
-    wind: boolean;
-    humid: boolean;
-    precip: boolean;
+    current: WeatherChoice;
+    previous: Record<string, WeatherChoice>;
+    index: number;
   };
   toggleChoice: (choice: "temp" | "wind" | "humid" | "precip") => void;
   isLoading: boolean;
@@ -20,16 +28,39 @@ const GameContext = createContext<GameContextValue | undefined>(undefined);
 
 export const GameProvider = ({ children }: { children: ReactNode }) => {
   const [choices, setChoices] = useState({
-    temp: false,
-    wind: false,
-    humid: false,
-    precip: false,
+    current: {
+      temp: false,
+      wind: false,
+      humid: false,
+      precip: false,
+    },
+    previous: {},
+    index: 0,
   });
 
   const toggleChoice = (choice: "temp" | "wind" | "humid" | "precip") => {
     setChoices((prev) => ({
       ...prev,
-      [choice]: !prev[choice],
+      current: {
+        ...prev.current,
+        [choice]: !prev.current[choice],
+      },
+    }));
+  };
+
+  const nextLocation = () => {
+    setChoices((prev) => ({
+      current: {
+        temp: false,
+        wind: false,
+        humid: false,
+        precip: false,
+      },
+      previous: {
+        ...prev.previous,
+        [locations[prev.index].name]: choices.current,
+      },
+      index: prev.index + 1,
     }));
   };
 
@@ -37,9 +68,8 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
 
   const value: GameContextValue = {
     score: 0,
-    prevLocations: [],
-    nextLocations: [],
     locations,
+    nextLocation,
     choices,
     toggleChoice,
     isLoading,
