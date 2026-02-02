@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Game from "./components/Game";
 import { GameProvider } from "./contexts/GameContext";
+import { useState } from "react";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -14,6 +15,15 @@ const queryClient = new QueryClient({
 });
 
 function App() {
+  const [help, setHelp] = useState(
+    !!window && window.localStorage.getItem("firstVisit") === null,
+  );
+
+  const handleContinue = () => {
+    window.localStorage.setItem("firstVisit", "hi!");
+    setHelp(false);
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex h-dvh w-full flex-col items-center">
@@ -26,7 +36,14 @@ function App() {
         </header> */}
         <main className="h-full w-full max-w-2xl p-2">
           <GameProvider>
-            <Game />
+            {help ? (
+              <div>
+                Hi! Welcome to Weather or Not!
+                <div onClick={handleContinue}>CONTINUE</div>
+              </div>
+            ) : (
+              <Game />
+            )}
           </GameProvider>
         </main>
       </div>

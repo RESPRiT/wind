@@ -1,7 +1,7 @@
 import { useGameState } from "../contexts/GameContext";
 
 function MeterWind({
-  currWind = { speed: 0, angle: 0 },
+  currWind,
   ghostWind,
 }: {
   currWind?: {
@@ -15,6 +15,33 @@ function MeterWind({
 }) {
   const { choices, toggleChoice } = useGameState();
   const isGrayscale = !choices.current.wind;
+
+  // scale wind speed from [0, 30]
+  const speedToPercentage = (speed: number) => (speed / 30) * 100;
+  const percentageToDegrees = (percentage: number) =>
+    (percentage / 100) * 270 - 135;
+
+  const currPercentage =
+    currWind?.speed !== undefined
+      ? speedToPercentage(currWind.speed)
+      : undefined;
+  const ghostPercentage =
+    ghostWind?.speed !== undefined
+      ? speedToPercentage(ghostWind.speed)
+      : undefined;
+
+  const currAngle =
+    currPercentage !== undefined ? percentageToDegrees(currPercentage) : -135;
+  const ghostAngle =
+    ghostPercentage !== undefined ? percentageToDegrees(ghostPercentage) : -135;
+
+  const badgeValue =
+    ghostWind?.speed !== undefined
+      ? `${ghostWind.speed.toFixed(0)}mph?`
+      : currWind?.speed !== undefined
+        ? `${currWind.speed.toFixed(0)}mph`
+        : "";
+
   return (
     <div
       className={`relative flex cursor-pointer flex-col gap-1 rounded-lg p-2
@@ -32,7 +59,7 @@ function MeterWind({
               : "border-yellow-950 text-yellow-950"
           }`}
       >
-        {currWind.speed.toFixed(0)}mph
+        {badgeValue}
       </div>
       {/* label */}
       <div className="text-center">
@@ -41,11 +68,12 @@ function MeterWind({
       </div>
       {/* meter container */}
       <div className="grid grow justify-center">
-        {/* <div
-          className="z-10 col-start-1 row-start-1 h-1/2 w-1/2
-            origin-bottom-right rotate-225 rounded-tl-full border-3
-            bg-yellow-800"
-        ></div> */}
+        <div
+          className={`z-10 col-start-1 row-start-1 h-1/2 w-1/2
+            origin-bottom-right translate-y-px rotate-225 rounded-tl-full
+            border-r-2 border-b-2 border-white/50
+            ${isGrayscale ? "bg-gray-700" : "bg-yellow-800"}`}
+        ></div>
         <div
           className={`col-start-1 row-start-1 grid aspect-square h-full
             justify-center justify-items-center overflow-hidden rounded-full
@@ -54,11 +82,11 @@ function MeterWind({
         >
           {/* arrow container */}
           <div
-            className="relative z-20 col-start-1 row-start-1 grid h-full w-full
-              justify-center justify-items-center transition-transform
-              duration-500"
+            className={`relative z-20 col-start-1 row-start-1 grid h-full w-full
+              justify-center justify-items-center transition-all duration-500
+              ${currWind === undefined ? "opacity-0" : "opacity-100"}`}
             style={{
-              transform: `rotate(${currWind.angle}deg)`,
+              transform: `rotate(${currAngle}deg)`,
             }}
           >
             <div
@@ -83,7 +111,7 @@ function MeterWind({
               duration-500
               ${ghostWind !== undefined ? "opacity-100" : "opacity-0"}`}
             style={{
-              transform: `rotate(${ghostWind?.angle ?? 0}deg)`,
+              transform: `rotate(${ghostAngle}deg)`,
             }}
           >
             <div

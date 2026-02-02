@@ -35,8 +35,8 @@ function Game() {
     : "Data from ... to ...";
 
   return (
-    <div className="flex h-full w-full flex-col">
-      <div className="mb-2 flex justify-between">
+    <div className="clamp-[mt,0,4,sm,md] flex h-full w-full flex-col">
+      <div className="clamp-[mb,2,3,sm,md] flex justify-between">
         <div className="flex grow flex-col">
           <div className="flex justify-between">
             <div>Score: {score}</div>
@@ -64,8 +64,8 @@ function Game() {
       >
         <div
           className={`absolute top-[calc(50%-1rem)] left-[calc(50%-1rem)] z-20
-            h-8 w-8 rotate-225 rounded-full rounded-tl-none bg-red-600
-            transition-transform duration-300 ease-out
+            h-8 w-8 rotate-225 rounded-full rounded-tl-none bg-red-600 outline-2
+            outline-red-950 transition-transform duration-300 ease-out
             ${isLoading ? "-translate-y-[40dvh]" : "translate-y-0"}`}
         ></div>
         <div
@@ -123,8 +123,9 @@ function Game() {
         Which measurement isn't real? 🔍
       </div> */}
       <div
-        className="mt-1 grid min-h-0 grow grid-cols-2 grid-rows-2 gap-2
-          sm:max-h-40 sm:grid-cols-4 sm:grid-rows-1"
+        className="clamp-[mt,1,2,sm,md] grid min-h-0 grow grid-cols-2
+          grid-rows-2 clamp-[gap,2,2.5,sm,md] sm:max-h-40 sm:grid-cols-4
+          sm:grid-rows-1"
       >
         <MeterTemp ghostTemp={location?.temp} />
         <MeterWind ghostWind={location?.wind} />

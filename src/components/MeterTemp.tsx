@@ -1,7 +1,7 @@
 import { useGameState } from "../contexts/GameContext";
 
 function MeterTemp({
-  currTemp = 0,
+  currTemp,
   ghostTemp,
 }: {
   currTemp?: number;
@@ -9,6 +9,21 @@ function MeterTemp({
 }) {
   const { choices, toggleChoice } = useGameState();
   const isGrayscale = !choices.current.temp;
+
+  // scale temperature from [-20, 120]
+  const tempToPercentage = (temp: number) => ((temp - -20) / (120 - -20)) * 100;
+  const currPercentage =
+    currTemp !== undefined ? tempToPercentage(currTemp) : undefined;
+  const ghostPercentage =
+    ghostTemp !== undefined ? tempToPercentage(ghostTemp) : undefined;
+
+  const badgeValue =
+    ghostTemp !== undefined
+      ? `${ghostTemp.toFixed(0)}°F?`
+      : currTemp !== undefined
+        ? `${currTemp.toFixed(0)}°F`
+        : "";
+
   return (
     <div
       className={`relative flex cursor-pointer flex-col items-center gap-1
@@ -23,7 +38,7 @@ function MeterTemp({
           clamp-[p,0.5,1,xs,sm] text-xs font-bold
           ${isGrayscale ? "border-gray-950 text-gray-950" : "border-rose-950 text-rose-950"}`}
       >
-        {currTemp.toFixed(0)}°F
+        {badgeValue}
       </div>
       {/* label */}
       <div className="text-center">
@@ -38,18 +53,19 @@ function MeterTemp({
         >
           <div
             className={`relative
-              ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-10" : "z-20"} col-start-1
-              row-start-1 h-full w-full origin-bottom transition-transform
-              duration-500 ${isGrayscale ? "bg-gray-500" : "bg-red-500"}`}
+              ${(currPercentage ?? 0) + 2 >= (ghostPercentage ?? 0) ? "z-10" : "z-20"}
+              col-start-1 row-start-1 h-full w-full origin-bottom
+              transition-transform duration-500
+              ${isGrayscale ? "bg-gray-500" : "bg-red-500"}`}
             style={{
-              transform: `scaleY(${20 + (currTemp / 100) * 75}%)`,
+              transform: `scaleY(${20 + ((currPercentage ?? 0) / 100) * 75}%)`,
             }}
           ></div>
           <div
             className={`relative
-              ${currTemp + 2 >= (ghostTemp ?? 0) ? "z-0" : "z-10"} col-start-1
-              row-start-1 aspect-square w-2/1 translate-y-1.5 self-end
-              justify-self-center rounded-full border-2 border-white
+              ${(currTemp ?? 0) + 2 >= (ghostTemp ?? 0) ? "z-0" : "z-10"}
+              col-start-1 row-start-1 aspect-square w-2/1 translate-y-1.5
+              self-end justify-self-center rounded-full border-2 border-white
               ${isGrayscale ? "bg-gray-500" : "bg-red-500"}`}
           ></div>
           <div
@@ -58,14 +74,14 @@ function MeterTemp({
               ${ghostTemp !== undefined ? "opacity-100" : "opacity-0"}
               ${isGrayscale ? "bg-gray-400" : "bg-red-400"}`}
             style={{
-              transform: `scaleY(${25 + ((ghostTemp ?? 0) / 100) * 75}%)`,
+              transform: `scaleY(${25 + ((ghostPercentage ?? 0) / 100) * 75}%)`,
             }}
           >
             <div
               className={`absolute w-5/3 clamp-[border-b,3px,4px,xs,sm]
                 ${isGrayscale ? "border-gray-950" : "border-red-950"}`}
               style={{
-                transform: `scaleY(${(100 * 100) / (25 + ((ghostTemp ?? 0) / 100) * 75)}%)`,
+                transform: `scaleY(${(100 * 100) / (25 + ((ghostPercentage ?? 0) / 100) * 75)}%)`,
               }}
             ></div>
           </div>

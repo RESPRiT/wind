@@ -1,7 +1,7 @@
 import { useGameState } from "../contexts/GameContext";
 
 function MeterPrecip({
-  currPrecip: currPrecip = 0,
+  currPrecip,
   ghostPrecip,
 }: {
   currPrecip?: number;
@@ -9,6 +9,21 @@ function MeterPrecip({
 }) {
   const { choices, toggleChoice } = useGameState();
   const isGrayscale = !choices.current.precip;
+
+  // scale precipitation from [0, 2.0]
+  const precipToPercentage = (precip: number) => (precip / 2.0) * 100;
+  const currPercentage =
+    currPrecip !== undefined ? precipToPercentage(currPrecip) : undefined;
+  const ghostPercentage =
+    ghostPrecip !== undefined ? precipToPercentage(ghostPrecip) : undefined;
+
+  const badgeValue =
+    ghostPrecip !== undefined
+      ? `${ghostPrecip.toFixed(2)}"/hr?`
+      : currPrecip !== undefined
+        ? `${currPrecip.toFixed(2)}"/hr`
+        : "";
+
   return (
     <div
       className={`relative flex cursor-pointer flex-col items-center gap-1
@@ -23,7 +38,7 @@ function MeterPrecip({
           clamp-[p,0.5,1,xs,sm] text-xs font-bold
           ${isGrayscale ? "border-gray-950 text-gray-950" : "border-sky-950 text-sky-950"}`}
       >
-        {currPrecip.toFixed(0)}"/hr
+        {badgeValue}
       </div>
       {/* label */}
       <div className="text-center">
@@ -48,7 +63,7 @@ function MeterPrecip({
               origin-bottom transition-transform duration-500
               ${isGrayscale ? "bg-gray-500" : "bg-blue-500"}`}
             style={{
-              transform: `scaleY(${currPrecip}%)`,
+              transform: `scaleY(${currPercentage ?? 0}%)`,
             }}
           ></div>
           <div
@@ -57,7 +72,7 @@ function MeterPrecip({
               ${ghostPrecip !== undefined ? "opacity-100" : "opacity-0"}
               ${isGrayscale ? "bg-gray-300" : "bg-blue-300"}`}
             style={{
-              transform: `scaleY(${ghostPrecip ?? 0}%)`,
+              transform: `scaleY(${ghostPercentage ?? 0}%)`,
             }}
           >
             <div
@@ -65,7 +80,7 @@ function MeterPrecip({
                 clamp-[border-b,3px,4px,xs,sm]
                 ${isGrayscale ? "border-gray-900" : "border-blue-900"}`}
               style={{
-                transform: `scaleY(${ghostPrecip && ghostPrecip > 0 ? (100 * 100) / ghostPrecip : 0}%)`,
+                transform: `scaleY(${ghostPercentage && ghostPercentage > 0 ? (100 * 100) / ghostPercentage : 0}%)`,
               }}
             ></div>
           </div>

@@ -1,7 +1,7 @@
 import { useGameState } from "../contexts/GameContext";
 
 function MeterHumid({
-  currHumid = 0,
+  currHumid,
   ghostHumid,
 }: {
   currHumid?: number;
@@ -9,9 +9,15 @@ function MeterHumid({
 }) {
   const { choices, toggleChoice } = useGameState();
   const isGrayscale = !choices.current.humid;
-  // Humidity is already in percentage (0-100)
-  const clampedcurrHumid = Math.max(0, Math.min(100, currHumid));
+  const clampedcurrHumid = Math.max(0, Math.min(100, currHumid ?? 0));
   const clampedGhostHumid = Math.max(0, Math.min(100, ghostHumid ?? 0));
+
+  const badgeValue =
+    ghostHumid !== undefined
+      ? `${ghostHumid.toFixed(0)}%?`
+      : currHumid !== undefined
+        ? `${currHumid.toFixed(0)}%`
+        : "";
 
   return (
     <div
@@ -27,7 +33,7 @@ function MeterHumid({
           clamp-[p,0.5,1,xs,sm] text-xs font-bold
           ${isGrayscale ? "border-gray-950 text-gray-950" : "border-teal-950 text-teal-950"}`}
       >
-        {currHumid.toFixed(0)}%
+        {badgeValue}
       </div>
       {/* label */}
       <div className="text-center">

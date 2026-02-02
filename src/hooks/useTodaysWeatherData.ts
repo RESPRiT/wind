@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useQuery, useQueries } from "@tanstack/react-query";
 import { fetchStations, fetchWeatherData } from "../api/asos";
 import { calculateWind, calculateRelativeHumidity } from "../lib/weather";
-import { selectRandomStations } from "../lib/random";
+import { selectRandomStations, generateFakeWeatherData } from "../lib/random";
 import type {
   WeatherStation,
   WeatherDataResponse,
@@ -17,6 +17,10 @@ export type Location = {
   wind: { speed: number; angle: number };
   humid: number;
   precip: number;
+  fakeTemp?: number;
+  fakeWind?: { speed: number; angle: number };
+  fakeHumid?: number;
+  fakePrecip?: number;
   startDate: Date;
   endDate: Date;
 };
@@ -68,6 +72,7 @@ function transformToLocation(
     avgWeather.temperature,
     avgWeather.dewpoint,
   );
+  const fakeData = generateFakeWeatherData(station.station_id, new Date());
 
   return {
     name: station.station_name,
@@ -77,6 +82,7 @@ function transformToLocation(
     wind,
     humid,
     precip: avgWeather.precip,
+    ...fakeData,
     startDate: weatherData.start_date,
     endDate: weatherData.end_date,
   };
@@ -98,7 +104,7 @@ export function useTodaysWeatherData() {
       queryKey: ["weather", station.station_id],
       queryFn: () => fetchWeatherData(station.station_id),
       enabled: !!station.station_id,
-      retry: 3,
+      retry: 2,
     })),
   });
 
