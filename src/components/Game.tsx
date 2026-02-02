@@ -40,6 +40,8 @@ function Game() {
     mapRef.current.getView().setZoom(next);
   };
 
+  const gameOver = locations.length > 0 && choices.index >= locations.length;
+
   const dateRangeText = location
     ? `Data from ${location.startDate.toLocaleDateString("en-US", {
         month: "short",
@@ -50,7 +52,9 @@ function Game() {
         day: "numeric",
         year: "numeric",
       })}`
-    : "Data from ... to ...";
+    : gameOver
+      ? "End of feed"
+      : "Data from ... to ...";
 
   return (
     <div className="clamp-[mt,0,4,sm,md] flex h-full w-full flex-col">
@@ -59,7 +63,9 @@ function Game() {
           <div className="flex justify-between">
             <div>Score: {score}</div>
             <div className="font-bold">
-              Location: {location?.name || "Loading..."}
+              {gameOver
+                ? "Location: Finished!"
+                : `Location: ${location?.name || "Loading..."}`}
             </div>
           </div>
           <div className="font-mono clamp-[text,xs,sm,xs,sm]">
@@ -89,33 +95,33 @@ function Game() {
         ></div>
         <div
           className={`absolute right-1 bottom-1 z-40
-            ${isLoading || Object.values(choices.current).every((v) => v === undefined) || showResults ? "translate-y-12" : "translate-y-0"}
+            ${isLoading || Object.values(choices.current).every((v) => v === undefined) || showResults || gameOver ? "translate-y-12" : "translate-y-0"}
             cursor-pointer overflow-hidden rounded-2xl rounded-br-none border-2
-            border-black bg-green-600 clamp-[p,1.5,2,xs,sm]
+            border-black bg-green-600 clamp-[px,1.5,2,xs,sm] py-2
             clamp-[text,xs,sm,xs,sm] font-semibold transition-transform
-            duration-300 ease-out select-none clamp-[pb,2,2,xs,sm]
-            clamp-[pt,2,2,xs,sm] hover:bg-green-700 active:bg-green-500
-            active:pb-1`}
+            duration-300 ease-out select-none hover:bg-green-700
+            active:bg-green-500 active:pb-1`}
           onClick={submitChoices}
         >
           <div className="relative z-50 mb-1">SUBMIT</div>
           <div
-            className="absolute top-0 left-0 z-20 h-[calc(100%-6px)] w-full
+            className="absolute top-0 left-0 h-[calc(100%-6px)] w-full
               clamp-[rounded,4xl,xl,xs,sm] rounded-br-none bg-green-500"
           ></div>
         </div>
         <div
           className={`absolute right-1 bottom-1 z-40
             ${!showResults ? "translate-y-12" : "translate-y-0"} cursor-pointer
-            rounded-2xl rounded-br-none border-2 border-black bg-green-600 p-2
-            pb-3 text-sm font-medium tracking-wide text-green-100
-            transition-transform duration-300 ease-out select-none
-            hover:bg-green-700 active:bg-green-500 active:pb-2`}
+            overflow-hidden rounded-2xl rounded-br-none border-2 border-black
+            bg-green-600 clamp-[p,1.5,2,xs,sm] pt-2 clamp-[pb,2.5,3,xs,sm]
+            clamp-[text,xs,sm,xs,sm] font-semibold transition-transform
+            duration-300 ease-out select-none hover:bg-green-700
+            active:bg-green-500 active:pb-1.5`}
           onClick={nextLocation}
         >
           <span className="relative z-50">NEXT</span>
           <div
-            className="absolute top-0 left-0 z-20 h-[calc(100%-6px)] w-full
+            className="absolute top-0 left-0 h-[calc(100%-6px)] w-full
               rounded-xl rounded-br-none bg-green-500"
           ></div>
         </div>
@@ -151,7 +157,7 @@ function Game() {
         <div
           className={`absolute z-30 grid h-full w-full bg-sky-500
             transition-transform duration-500
-            ${location === null ? "translate-y-0" : "-translate-y-full"}`}
+            ${isLoading ? "translate-y-0" : "-translate-y-full"}`}
         >
           <div
             className="striped col-start-1 row-start-1 h-full w-full opacity-10"
@@ -174,6 +180,20 @@ function Game() {
           >
             {correctness && Object.values(correctness).filter((v) => v).length}{" "}
             / 4
+          </div>
+        </div>
+        <div
+          className={`absolute z-30 grid h-full w-full bg-green-500
+            transition-transform duration-500
+            ${gameOver ? "translate-y-0" : "-translate-y-full"}`}
+        >
+          <div
+            className="z-10 col-start-1 row-start-1 self-center
+              justify-self-center text-center text-6xl font-medium"
+          >
+            <span>Done! :D</span>
+            <br />
+            <span className="text-xl">Final Score: {score}</span>
           </div>
         </div>
         {location && (

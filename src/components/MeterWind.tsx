@@ -42,32 +42,36 @@ function MeterWind({
         ? `${ghostWind.speed.toFixed(0)}mph?`
         : "";
 
+  const isDisabled = showResults || (currWind === undefined && ghostWind === undefined);
+
   return (
     <div
       className={`relative flex flex-col gap-1 rounded-lg p-2 pt-0
         transition-transform duration-30 select-none hover:outline-white ${
-          showResults
+          isDisabled
             ? "cursor-default"
             : `cursor-pointer hover:outline-2 active:translate-y-0.5
               active:opacity-80`
         } ${isGrayscale ? "bg-gray-700" : "bg-yellow-800"}`}
-      onClick={() => !showResults && toggleChoice("wind")}
+      onClick={() => !isDisabled && toggleChoice("wind")}
     >
       {/* value badge */}
-      <div
-        className={`absolute bottom-1 left-1 z-20 rounded-md border-2
-          clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
-            showResults && correctness
-              ? correctness.wind
-                ? "border-green-950 bg-green-500 text-white"
-                : "border-red-950 bg-red-500 text-white"
-              : isGrayscale
-                ? "border-gray-950 bg-white text-gray-950"
-                : "border-yellow-950 bg-white text-yellow-950"
-          }`}
-      >
-        {badgeValue}
-      </div>
+      {(currWind !== undefined || ghostWind !== undefined) && (
+        <div
+          className={`absolute bottom-1 left-1 z-20 rounded-md border-2
+            clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
+              showResults && correctness
+                ? correctness.wind
+                  ? "border-green-950 bg-green-500 text-white"
+                  : "border-red-950 bg-red-500 text-white"
+                : isGrayscale
+                  ? "border-gray-950 bg-white text-gray-950"
+                  : "border-yellow-950 bg-white text-yellow-950"
+            }`}
+        >
+          {badgeValue}
+        </div>
+      )}
       <div
         className={`absolute right-2 bottom-1 text-center text-lg
           ${showResults ? "opacity-50" : ""}`}

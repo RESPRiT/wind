@@ -124,7 +124,7 @@ export function useTodaysWeatherData() {
         return transformToLocation(station, weatherData);
       })
       .filter((loc): loc is Location => loc !== null)
-      .slice(0, 5);
+      .slice(0, 7); // TODO: Un-magic
   }, [selectedStations, weatherQueries]);
 
   const isLoading =

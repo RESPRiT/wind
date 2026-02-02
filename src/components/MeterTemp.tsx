@@ -24,32 +24,36 @@ function MeterTemp({
         ? `${ghostTemp.toFixed(0)}°F?`
         : "";
 
+  const isDisabled = showResults || (currTemp === undefined && ghostTemp === undefined);
+
   return (
     <div
       className={`relative flex flex-col items-center gap-1 rounded-lg p-2 pt-0
         outline-white transition-transform duration-25 select-none ${
-          showResults
+          isDisabled
             ? "cursor-default"
             : `cursor-pointer hover:outline-2 active:translate-y-0.5
               active:opacity-80`
         } ${isGrayscale ? "bg-gray-700" : "bg-rose-800"}`}
-      onClick={() => !showResults && toggleChoice("temp")}
+      onClick={() => !isDisabled && toggleChoice("temp")}
     >
       {/* value badge */}
-      <div
-        className={`absolute bottom-1 left-1 rounded-md border-2
-          clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
-            showResults && correctness
-              ? correctness.temp
-                ? "border-green-950 bg-green-500 text-white"
-                : "border-red-950 bg-red-500 text-white"
-              : isGrayscale
-                ? "border-gray-950 bg-white text-gray-950"
-                : "border-rose-950 bg-white text-rose-950"
-          }`}
-      >
-        {badgeValue}
-      </div>
+      {(currTemp !== undefined || ghostTemp !== undefined) && (
+        <div
+          className={`absolute bottom-1 left-1 rounded-md border-2
+            clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
+              showResults && correctness
+                ? correctness.temp
+                  ? "border-green-950 bg-green-500 text-white"
+                  : "border-red-950 bg-red-500 text-white"
+                : isGrayscale
+                  ? "border-gray-950 bg-white text-gray-950"
+                  : "border-rose-950 bg-white text-rose-950"
+            }`}
+        >
+          {badgeValue}
+        </div>
+      )}
       <div
         className={`absolute right-2 bottom-1 text-center text-lg
           ${showResults ? "opacity-50" : ""}`}

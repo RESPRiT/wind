@@ -19,33 +19,37 @@ function MeterHumid({
         ? `${ghostHumid.toFixed(0)}%?`
         : "";
 
+  const isDisabled = showResults || (currHumid === undefined && ghostHumid === undefined);
+
   return (
     <div
       className={`relative flex flex-col items-center rounded-lg
         clamp-[p,3,4,xs,sm] pt-0 outline-white transition-transform duration-25
         select-none ${
-          showResults
+          isDisabled
             ? "cursor-default"
             : `cursor-pointer hover:outline-2 active:translate-y-0.5
               active:opacity-80`
         } ${isGrayscale ? "bg-gray-700" : "bg-teal-800"}`}
-      onClick={() => !showResults && toggleChoice("humid")}
+      onClick={() => !isDisabled && toggleChoice("humid")}
     >
       {/* value badge */}
-      <div
-        className={`absolute bottom-1 left-1 z-40 rounded-md border-2
-          clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
-            showResults && correctness
-              ? correctness.humid
-                ? "border-green-950 bg-green-500 text-white"
-                : "border-red-950 bg-red-500 text-white"
-              : isGrayscale
-                ? "border-gray-950 bg-white text-gray-950"
-                : "border-teal-950 bg-white text-teal-950"
-          }`}
-      >
-        {badgeValue}
-      </div>
+      {(currHumid !== undefined || ghostHumid !== undefined) && (
+        <div
+          className={`absolute bottom-1 left-1 z-40 rounded-md border-2
+            clamp-[p,0.5,1,xs,sm] text-xs font-bold ${
+              showResults && correctness
+                ? correctness.humid
+                  ? "border-green-950 bg-green-500 text-white"
+                  : "border-red-950 bg-red-500 text-white"
+                : isGrayscale
+                  ? "border-gray-950 bg-white text-gray-950"
+                  : "border-teal-950 bg-white text-teal-950"
+            }`}
+        >
+          {badgeValue}
+        </div>
+      )}
       <div
         className={`absolute right-2 bottom-1 text-center text-lg
           ${showResults ? "opacity-50" : ""}`}

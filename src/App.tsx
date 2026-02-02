@@ -37,9 +37,39 @@ function App() {
         <main className="h-full w-full max-w-2xl p-2">
           <GameProvider>
             {help ? (
-              <div>
-                Hi! Welcome to Weather or Not!
-                <div onClick={handleContinue}>CONTINUE</div>
+              <div
+                className="mt-[25dvh] flex h-full w-full flex-col items-center"
+              >
+                <div className="mb-8 max-w-md">
+                  <div className="text-center text-xs opacity-50">
+                    hi windborne :)
+                  </div>
+                  <div className="mb-2 text-center text-2xl font-bold">
+                    Welcome to{" "}
+                    <span className="text-green-400">Weather or Not!</span>
+                  </div>
+                  <div className="just max-w-sm">
+                    A daily game where you guess if weather metrics are real or
+                    fake. Source code is{" "}
+                    <a
+                      className="text-blue-200 underline decoration-blue-600
+                        hover:bg-blue-800 hover:text-white
+                        active:text-purple-300 active:decoration-purple-600"
+                      href="https://github.com/RESPRiT/wind"
+                    >
+                      here on GitHub
+                    </a>
+                    .
+                  </div>
+                </div>
+                <div
+                  className="cursor-pointer rounded-xl border border-white p-2
+                    text-base font-bold select-none hover:bg-white/20
+                    active:bg-white/40"
+                  onClick={handleContinue}
+                >
+                  CONTINUE
+                </div>
               </div>
             ) : (
               <Game />
